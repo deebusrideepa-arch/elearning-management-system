@@ -1,0 +1,102 @@
+<!DOCTYPE html><html>
+<head>
+    <title>E-Learning Registration</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }    .container {
+        background: white;
+        padding: 30px;
+        width: 320px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px #aaa;
+    }
+
+    h2 {
+        text-align: center;
+        color: #2457a7;
+    }
+
+    input {
+        width: 100%;
+        padding: 11px;
+        margin: 8px 0;
+        box-sizing: border-box;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #2457a7;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    #message {
+        text-align: center;
+        margin-top: 12px;
+    }
+</style>
+
+</head><body><div class="container">
+    <h2>Student Registration</h2><form id="registerForm">
+    <input type="text" id="name" placeholder="Enter Name" required>
+
+    <input type="email" id="email" placeholder="Enter Email" required>
+
+    <input type="password" id="password" placeholder="Enter Password" required>
+
+    <input type="tel" id="phone" placeholder="Enter Phone Number" required>
+
+    <button type="submit">Register</button>
+</form>
+
+<p id="message"></p>
+
+<p style="text-align:center">
+    Already have an account?
+    <a href="login.html">Login</a>
+</p>
+
+</div><script>
+document.getElementById('registerForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const student = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+        phone: document.getElementById('phone').value
+    };
+
+    try {
+        const response = await fetch('http://localhost:3000/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(student)
+        });
+
+        const result = await response.json();
+
+        document.getElementById('message').innerText = result.message;
+
+        if (response.ok) {
+            document.getElementById('registerForm').reset();
+        }
+
+    } catch (error) {
+        document.getElementById('message').innerText =
+            'Server connection failed';
+    }
+});
+</script></body>
+</html>
